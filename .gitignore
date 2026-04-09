@@ -22,3 +22,8 @@ out/
 # OS
 .DS_Store
 Thumbs.db
+
+# AI tooling / internal docs
+CLAUDE.md
+AGENTS.md
+docs/superpowers/
