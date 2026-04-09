@@ -1,6 +1,8 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.routes import expenses, categories, summaries
+
 app = FastAPI(
     title="PocketLedger",
     description="AI-powered personal bookkeeping assistant",
@@ -14,6 +16,10 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(expenses.router)
+app.include_router(categories.router)
+app.include_router(summaries.router)
 
 
 @app.get("/health")
